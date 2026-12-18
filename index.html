@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121311"><title>황실제국 : 왕좌의 시대</title>
+<link rel="stylesheet" href="css/style.css">
+<script defer src="js/data.js"></script><script defer src="js/engine.js"></script><script defer src="js/save.js"></script><script defer src="js/map.js"></script><script defer src="js/main.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../" aria-label="개인 포털 홈"><span class="crown">♛</span><span>VESISI <small>ROYAL KINGDOM</small></span></a>
+<div class="top-actions"><span id="date" class="date"></span><button id="pause" class="iconbtn" title="일시정지">Ⅱ</button><button id="save" class="outline">저장</button><button id="settings" class="iconbtn" title="설정">⚙</button></div>
+</header>
+<main>
+<section class="intro"><div><div class="eyebrow">THE AGE OF THE THRONE</div><h1>황실제국<span> : 왕좌의 시대</span></h1><p id="kingdom-title">왕국을 건설하고, 번영을 이끌어 제국으로 성장하세요.</p></div><div class="chapter"><span>왕국 등급</span><strong id="rank">개척 왕국</strong><small id="progress-label">발전도 0%</small><div class="meter"><i id="progress"></i></div></div></section>
+<section class="resources" id="resources" aria-label="보유 자원"></section>
+<section class="stats" id="stats"></section>
+<div class="layout">
+<section class="world panel">
+<div class="panelhead"><div><span class="eyebrow">ROYAL DOMAIN</span><h2>왕국 영지</h2></div><div class="map-actions"><button id="zoom-out" class="iconbtn" title="축소">−</button><button id="zoom-in" class="iconbtn" title="확대">＋</button><button id="map-reset" class="iconbtn" title="지도 초기화">⌂</button></div></div>
+<div class="mapwrap" id="mapwrap"><canvas id="map" aria-label="왕국 지도, 건설 가능한 부지 선택"></canvas><div class="map-tag"><span class="live-dot"></span><span id="map-status">영지 · 6 × 6</span></div><div class="map-help">건물 또는 빈 부지를 선택하세요</div></div>
+<div id="slots" class="slots" aria-label="건물 및 건설 부지 선택"></div>
+<div class="worldfoot"><div><span class="eyebrow">왕실의 명령</span><div id="quest"></div></div><button class="outline" data-tab="quest">임무 보기 →</button></div>
+</section>
+<section class="command panel">
+<div class="panelhead"><div><span class="eyebrow">ROYAL COUNCIL</span><h2>왕실 관리</h2></div><span class="seal">♜</span></div>
+<nav class="tabs" id="tabs" aria-label="왕국 관리 메뉴">
+<button data-tab="build" class="active">🏰 건설</button><button data-tab="economy">⚖ 경제</button><button data-tab="research">📜 연구</button><button data-tab="military">⚔ 군사</button><button data-tab="world">🗺 영토</button><button data-tab="quest">★ 임무</button>
+</nav>
+<div id="content" class="content"></div>
+</section>
+</div>
+<section class="panel history"><div class="panelhead"><div><span class="eyebrow">ROYAL CHRONICLE</span><h2>왕국 연대기</h2></div><span class="muted" id="event-count"></span></div><div id="log" class="log"></div></section>
+<footer><a href="../">♛ vesisi.github.io</a><span>황실제국 v1.0 · 싱글플레이 · 브라우저 자동 저장</span></footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="modal"><div id="modal-body"></div></dialog>
+<input type="file" id="import-file" accept=".json,application/json" hidden>
+</body></html>
